@@ -1,0 +1,300 @@
+@import 'tailwindcss';
+
+/* Enable `dark:` variants based on the [data-theme="dark"] attribute */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ============================================================================
+   SKOLIA BRAND — global design system
+   Ported 1:1 from the prototype (skolia (1)/index.html tailwind.config).
+
+   `@theme` registers brand fonts + palette as Tailwind utilities, e.g.:
+     font-sans · bg-ivory · bg-navy-900 · text-gold-500 · border-border
+   Semantic, theme-switching tokens live in the [data-theme] blocks below
+   and are consumed through the `t-*` helpers and `var(--token)`.
+============================================================================ */
+@theme {
+  /* Brand typeface */
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Ivory — warm paper background */
+  --color-ivory: #f7f4ef;
+  --color-ivory-50: #fafaf8;
+  --color-ivory-100: #f7f4ef;
+  --color-ivory-200: #efeae0;
+
+  /* Navy — primary brand color */
+  --color-navy: #0a1f3f;
+  --color-navy-800: #0a1f3f;
+  --color-navy-900: #06152c;
+
+  /* Gold — accent / call-to-action */
+  --color-gold: #d4a843;
+  --color-gold-50: #fbf6e8;
+  --color-gold-100: #f4e6bd;
+  --color-gold-500: #d4a843;
+  --color-gold-600: #b68e2f;
+
+  /* Supporting accents */
+  --color-teal: #1a7a6d;
+  --color-rose: #dc2626;
+
+  /* Neutral surfaces */
+  --color-surface: #ffffff;
+  --color-surface-dark: #111318;
+  --color-panel: #fafaf8;
+  --color-panel-dark: #15171c;
+  --color-border: #e8e5df;
+  --color-border-dark: #232630;
+}
+
+/* ----------------------------------------------------------------------------
+   Semantic theme tokens — switched at runtime via `data-theme` on <html>.
+---------------------------------------------------------------------------- */
+[data-theme='light'] {
+  --bg: #f7f4ef;
+  --surface: #ffffff;
+  --panel: #fafaf8;
+  --border: #e8e5df;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --accent: #0a1f3f;
+  --accent-soft: #e8ecf2;
+  --gold: #d4a843;
+  --gold-soft: #fbf6e8;
+  --teal: #1a7a6d;
+  --teal-soft: #e7f3f1;
+  --rose: #dc2626;
+  --rose-soft: #fef2f2;
+  --hover: rgba(0, 0, 0, 0.03);
+  --active: rgba(0, 0, 0, 0.05);
+}
+
+/* Dark theme — high contrast */
+[data-theme='dark'] {
+  --bg: #0c0e13;
+  --surface: #131620;
+  --panel: #181b24;
+  --border: #2a2e3b;
+  --text-primary: #f1f2f6;
+  --text-secondary: #a0a5b8;
+  --text-muted: #6b7080;
+  --accent: #e2e8f0;
+  --accent-soft: #1e2230;
+  --gold: #f0c95c;
+  --gold-soft: #271f0a;
+  --teal: #34d399;
+  --teal-soft: #0c1f1a;
+  --rose: #f87171;
+  --rose-soft: #2a1010;
+  --hover: rgba(255, 255, 255, 0.04);
+  --active: rgba(255, 255, 255, 0.07);
+}
+
+/* ----------------------------------------------------------------------------
+   Compatibility aliases — let components ported from the "school front"
+   reference (--scholia-*, --skolia-*, --role-accent, --radius-xl) resolve
+   onto SKOLIA's tokens. Navy/gold are pinned so the auth brand panel stays
+   constant across light/dark.
+---------------------------------------------------------------------------- */
+:root {
+  --skolia-navy: #0a1f3f;
+  --skolia-navy-mid: #112b54;
+  --skolia-gold: #d4a843;
+  --skolia-teal: #1a7a6d;
+
+  --scholia-canvas: var(--bg);
+  --scholia-surface: var(--surface);
+  --scholia-border: var(--border);
+  --scholia-ink-900: var(--text-primary);
+  --scholia-ink-800: var(--text-primary);
+  --scholia-ink-700: var(--text-secondary);
+  --scholia-ink-600: var(--text-secondary);
+  --scholia-ink-500: var(--text-secondary);
+  --scholia-ink-400: var(--text-muted);
+  --scholia-ink-300: var(--text-muted);
+  --scholia-ink-100: var(--panel);
+  --scholia-ink-50: var(--panel);
+
+  --role-accent: #d4a843;
+  --role-accent-soft: color-mix(in srgb, #d4a843 14%, transparent);
+
+  --radius-xl: 1.25rem;
+  --font-ui: var(--font-sans);
+  --font-display: var(--font-sans);
+  --font-arabic: 'IBM Plex Arabic', var(--font-sans);
+
+  --color-danger: #d92020;
+  --color-success: #1a7f5a;
+  --color-warning: #d97706;
+  --color-info: #1570ef;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+@keyframes toastProgress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Base typography & reset
+---------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+html {
+  font-family: var(--font-sans);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+/* ----------------------------------------------------------------------------
+   Token-backed utility classes (used across the layout components)
+---------------------------------------------------------------------------- */
+.t-bg {
+  background: var(--bg);
+}
+.t-surface {
+  background: var(--surface);
+}
+.t-panel {
+  background: var(--panel);
+}
+.t-border {
+  border-color: var(--border);
+}
+.t-text {
+  color: var(--text-primary);
+}
+.t-text-2 {
+  color: var(--text-secondary);
+}
+.t-text-3 {
+  color: var(--text-muted);
+}
+.t-accent {
+  color: var(--accent);
+}
+.t-gold {
+  color: var(--gold);
+}
+.t-hover:hover {
+  background: var(--hover);
+}
+.t-active {
+  background: var(--active);
+}
+
+.num {
+  font-feature-settings: 'tnum' 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ----------------------------------------------------------------------------
+   Global themed scrollbars — replace the default chunky OS scrollbar with a
+   slim, rounded, brand-tinted one (page, panels, selects, everything).
+---------------------------------------------------------------------------- */
+* {
+  scrollbar-width: thin;                       /* Firefox */
+  scrollbar-color: var(--border) transparent;  /* thumb / track */
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+  /* Inset the thumb so it reads as a thin pill on the page background. */
+  border: 3px solid var(--bg);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.ring-focus:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--gold);
+}
+
+.sidebar-transition {
+  transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-route] {
+  animation: routeIn 0.28s ease forwards;
+  opacity: 1;
+}
+@keyframes routeIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hide native number-input spin buttons (cleaner amount fields). */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
